@@ -50,7 +50,8 @@ using (doc)
         var claim = Text(item, "claim");
         var status = Text(item, "status");
         var label = $"#{number} {(claim.Length > 70 ? claim[..70] + "…" : claim)}";
-        counts[status.Length == 0 ? "(нет статуса)" : status] = counts.GetValueOrDefault(status.Length == 0 ? "(нет статуса)" : status) + 1;
+        var statusKey = status.Length == 0 ? "(нет статуса)" : status;
+        counts[statusKey] = counts.GetValueOrDefault(statusKey) + 1;
 
         if (claim.Length == 0) { problems.Add($"{label}: нет текста утверждения"); continue; }
 
@@ -105,16 +106,16 @@ static string? CheckEvidence(JsonElement item, string claimsPath)
 
     // Цитата может занимать несколько строк: проверяем окна от указанной строки.
     var quoteLines = quote.Split('\n').Length;
+    bool Matches(int i) => Norm(lines[i]).Contains(normalizedQuote)
+        || (quoteLines > 1 && QuoteStartsOnFirstLine(string.Join(" ", lines.Skip(i).Take(quoteLines + 8)), lines[i], normalizedQuote));
+
     var from = Math.Max(0, line - 1 - LineTolerance);
     var to = Math.Min(lines.Length - 1, line - 1 + LineTolerance);
     for (var start = from; start <= to; start++)
-    {
-        var window = string.Join(" ", lines.Skip(start).Take(Math.Max(quoteLines, 1) + 8));
-        if (Norm(lines[start]).Contains(normalizedQuote) || (quoteLines > 1 && QuoteStartsOnFirstLine(window, lines[start], normalizedQuote))) return null;
-    }
+        if (Matches(start)) return null;
 
     for (var i = 0; i < lines.Length; i++)
-        if (Norm(lines[i]).Contains(normalizedQuote) || (quoteLines > 1 && QuoteStartsOnFirstLine(string.Join(" ", lines.Skip(i).Take(quoteLines + 8)), lines[i], normalizedQuote))) return $"цитата найдена в строке {i + 1}, а указана {line}";
+        if (Matches(i)) return $"цитата найдена в строке {i + 1}, а указана {line}";
     return $"цитаты нет в {place}";
 }
 

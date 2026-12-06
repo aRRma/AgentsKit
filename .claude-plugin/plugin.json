@@ -1,0 +1,15 @@
+{
+  "name": "arrma",
+  "description": "Скиллы и агенты для работы маленькими шагами: анализ, план, этап, перепроверка свежими субагентами.",
+  "author": {
+    "name": "arrma"
+  },
+  "userConfig": {
+    "prefer_lsp": {
+      "type": "boolean",
+      "title": "Хук prefer-lsp",
+      "description": "Подсказки перед Grep и командой оболочки и запрет heredoc с записью в файл в Bash. Нужен Node.js.",
+      "default": false
+    }
+  }
+}

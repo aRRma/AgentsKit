@@ -6,7 +6,7 @@
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>arrma-kit: шпаргалка</title>
+<title>arrma: шпаргалка</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -129,7 +129,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 
 <div class="wrap">
   <header>
-    <h1>arrma-kit</h1>
+    <h1>arrma</h1>
     <p class="lead">Набор команд для Claude Code. Агент делает задачу маленькими шагами. После каждого шага его проверяют другие агенты со свежей головой. Чинится только то, что подтвердилось.</p>
     <nav aria-label="Разделы">
       <a href="#cycle">Цикл</a><a href="#day">Одна задача целиком</a><a href="#commands">Команды с примерами</a><a href="#agents">Агенты</a><a href="#files">Файлы</a><a href="#models">Модели и расход</a><a href="#install">Установка</a>
@@ -141,19 +141,19 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
     <p class="sub">Три шага идут по порядку. После каждого запускаешь перепроверку, сколько раз хочешь. Она сама понимает, что проверять.</p>
     <div class="track">
       <div class="stop">
-        <div class="card"><span class="n">1</span><h3>Анализ</h3><span class="cmd">/arrma-task-analysis</span><p>Записывает требования твоими словами, находит нужные места в коде, задаёт вопросы по одному.</p></div>
-        <div class="loop"><span class="cmd">↻ /arrma-recheck</span><span>проверит анализ</span></div>
+        <div class="card"><span class="n">1</span><h3>Анализ</h3><span class="cmd">/task-analysis</span><p>Записывает требования твоими словами, находит нужные места в коде, задаёт вопросы по одному.</p></div>
+        <div class="loop"><span class="cmd">↻ /recheck</span><span>проверит анализ</span></div>
       </div>
       <div class="stop">
-        <div class="card"><span class="n">2</span><h3>План</h3><span class="cmd">/arrma-task-plan</span><p>Делит работу на маленькие этапы. У каждого написано, что сделать и чем проверить.</p></div>
-        <div class="loop"><span class="cmd">↻ /arrma-recheck</span><span>проверит план</span></div>
+        <div class="card"><span class="n">2</span><h3>План</h3><span class="cmd">/task-plan</span><p>Делит работу на маленькие этапы. У каждого написано, что сделать и чем проверить.</p></div>
+        <div class="loop"><span class="cmd">↻ /recheck</span><span>проверит план</span></div>
       </div>
       <div class="stop">
-        <div class="card"><span class="n">3</span><h3>Этап</h3><span class="cmd">/arrma-task-stage</span><p>Делает один этап с тестом и останавливается. Повторяешь для каждого этапа.</p></div>
-        <div class="loop"><span class="cmd">↻ /arrma-recheck</span><span>проверит код этапа</span></div>
+        <div class="card"><span class="n">3</span><h3>Этап</h3><span class="cmd">/task-stage</span><p>Делает один этап с тестом и останавливается. Повторяешь для каждого этапа.</p></div>
+        <div class="loop"><span class="cmd">↻ /recheck</span><span>проверит код этапа</span></div>
       </div>
     </div>
-    <p class="small">Когда перепроверка отвечает «Новых стоящих находок нет, можно идти дальше», переходи к следующему шагу. Между шагами делай <code>/clear</code>: всё нужное лежит в файлах задачи, а чистый контекст дешевле и точнее.</p>
+    <p class="small">Когда перепроверка отвечает «Новых стоящих находок нет, можно идти дальше», переходи к следующему шагу. Между шагами делай <code>/clear</code>: всё нужное лежит в файлах задачи, а чистый контекст дешевле и точнее. Третий шаг можно вести одной командой: <code>/task-run</code> сам чередует этапы и перепроверки.</p>
   </section>
 
   <section id="day">
@@ -161,39 +161,39 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
     <p class="sub">Так выглядит работа от начала до конца. Ответы агента сокращены, это пример.</p>
     <div class="talk">
       <div class="turn"><div class="when">Даёшь задачу</div><div class="body">
-        <div class="say"><span><b>/arrma-task-analysis</b> Отозванная лицензия должна возвращать код LicenseRevoked во всех версиях API</span><button class="copy" data-copy="/arrma-task-analysis ">копия</button></div>
+        <div class="say"><span><b>/task-analysis</b> Отозванная лицензия должна возвращать код LicenseRevoked во всех версиях API</span><button class="copy" data-copy="/task-analysis ">копия</button></div>
         <div class="ans">Записал требования и анализ. <b>Вопрос Q1:</b> делаем от ветки main или от feat-pilot? Советую main: в feat-pilot работа не закончена.</div>
       </div></div>
       <div class="turn k"><div class="when">Чистишь контекст, отвечаешь и проверяешь</div><div class="body">
         <div class="say"><span>/clear</span><button class="copy" data-copy="/clear">копия</button></div>
-        <div class="say k"><span><b>/arrma-recheck</b> Q1: делаем от main</span><button class="copy" data-copy="/arrma-recheck Q1: ">копия</button></div>
+        <div class="say k"><span><b>/recheck</b> Q1: делаем от main</span><button class="copy" data-copy="/recheck Q1: ">копия</button></div>
         <div class="ans">Ответ записал в требования. Две находки подтвердились, анализ поправил. Три отклонил и записал почему.</div>
       </div></div>
       <div class="turn k"><div class="when">Проверяешь ещё раз</div><div class="body">
-        <div class="say k"><span><b>/arrma-recheck</b></span><button class="copy" data-copy="/arrma-recheck">копия</button></div>
+        <div class="say k"><span><b>/recheck</b></span><button class="copy" data-copy="/recheck">копия</button></div>
         <div class="ans"><b>Новых стоящих находок нет, можно идти дальше.</b></div>
       </div></div>
       <div class="turn"><div class="when">Просишь план</div><div class="body">
         <div class="say"><span>/clear</span><button class="copy" data-copy="/clear">копия</button></div>
-        <div class="say"><span><b>/arrma-task-plan</b></span><button class="copy" data-copy="/arrma-task-plan">копия</button></div>
-        <div class="ans">Два этапа. Этап 1: поле «отозвана», код ошибки и документация. Этап 2: полный прогон. Потом снова <code>/arrma-recheck</code>.</div>
+        <div class="say"><span><b>/task-plan</b></span><button class="copy" data-copy="/task-plan">копия</button></div>
+        <div class="ans">Два этапа. Этап 1: поле «отозвана», код ошибки и документация. Этап 2: полный прогон. Потом снова <code>/recheck</code>.</div>
       </div></div>
       <div class="turn"><div class="when">Делаешь этап</div><div class="body">
         <div class="say"><span>/clear</span><button class="copy" data-copy="/clear">копия</button></div>
-        <div class="say"><span><b>/arrma-task-stage</b></span><button class="copy" data-copy="/arrma-task-stage">копия</button></div>
+        <div class="say"><span><b>/task-stage</b></span><button class="copy" data-copy="/task-stage">копия</button></div>
         <div class="ans"><b>Сделано:</b> этап 1. <b>Проверено:</b> сборка — успех; тесты этапа (фильтр <code>RevokedTests</code>) — успех, 7 прошло. <b>Не проверено:</b> ничего. <b>Документация:</b> <code>docs/api.md</code> — новый код ошибки. <b>Осталось:</b> этап 2, ничего не закоммичено.</div>
       </div></div>
       <div class="turn k"><div class="when">Проверяешь код</div><div class="body">
         <div class="say"><span>/clear</span><button class="copy" data-copy="/clear">копия</button></div>
-        <div class="say k"><span><b>/arrma-recheck</b></span><button class="copy" data-copy="/arrma-recheck">копия</button></div>
+        <div class="say k"><span><b>/recheck</b></span><button class="copy" data-copy="/recheck">копия</button></div>
         <div class="ans">Запустил сборку, тесты, <code>code-review high</code> и трёх проверяющих. Одна находка была и до этапа, отклонил. Новых стоящих находок нет.</div>
       </div></div>
       <div class="turn"><div class="when">Спрашиваешь, где задача</div><div class="body">
-        <div class="say"><span><b>/arrma-task-status</b></span><button class="copy" data-copy="/arrma-task-status">копия</button></div>
-        <div class="ans"><b>Сделано:</b> этап 1. <b>Дальше:</b> этап 2, команда <code>/arrma-task-stage</code>. <b>Нужно от вас:</b> ничего.</div>
+        <div class="say"><span><b>/task-status</b></span><button class="copy" data-copy="/task-status">копия</button></div>
+        <div class="ans"><b>Сделано:</b> этап 1. <b>Дальше:</b> этап 2, команда <code>/task-stage</code>. <b>Нужно от вас:</b> ничего.</div>
       </div></div>
       <div class="turn"><div class="when">В конце</div><div class="body">
-        <div class="say"><span><b>/arrma-task-summary</b></span><button class="copy" data-copy="/arrma-task-summary">копия</button></div>
+        <div class="say"><span><b>/task-summary</b></span><button class="copy" data-copy="/task-summary">копия</button></div>
         <div class="ans">Описание задачи: проблема, что сделано, ожидаемое поведение, как проверить, как выкатить.</div>
       </div></div>
     </div>
@@ -204,95 +204,118 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
     <p class="sub">Можно писать и обычными словами: «перепроверь ещё раз», «сделай план», «объясни как пятилетнему». Обычно нужная команда включается сама.</p>
     <div class="cmds">
       <div class="c">
-        <h3>/arrma-task-analysis</h3>
+        <h3>/task-analysis</h3>
         <p>Когда появилась новая задача.</p>
         <div class="ex"><span class="lbl">Пример</span>
-          <div class="say"><span><b>/arrma-task-analysis</b> Добавить в отчёт фильтр по дате</span><button class="copy" data-copy="/arrma-task-analysis ">копия</button></div></div>
-        <p class="get"><b>Получишь:</b> файлы <code>requirements.md</code> и <code>analysis.md</code>, итог в 10 строк и первый вопрос.</p>
+          <div class="say"><span><b>/task-analysis</b> Добавить в отчёт фильтр по дате</span><button class="copy" data-copy="/task-analysis ">копия</button></div></div>
+        <p class="get"><b>Получишь:</b> файлы <code>requirements.md</code> и <code>analysis.md</code>, короткий итог и первый вопрос. Если задача — ошибка с неизвестной причиной, сначала воспроизведёт сбой и докажет причину: таблица гипотез, самый дешёвый опыт первым.</p>
       </div>
       <div class="c">
-        <h3>/arrma-task-plan</h3>
+        <h3>/task-plan</h3>
         <p>Когда анализ готов и нужен план. Или когда план надо упростить.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say"><span><b>/arrma-task-plan</b></span><button class="copy" data-copy="/arrma-task-plan">копия</button></div>
-          <div class="say"><span><b>/arrma-task-plan</b> Q2: седьмой день входит</span><button class="copy" data-copy="/arrma-task-plan Q2: ">копия</button></div>
+          <div class="say"><span><b>/task-plan</b></span><button class="copy" data-copy="/task-plan">копия</button></div>
+          <div class="say"><span><b>/task-plan</b> Q2: седьмой день входит</span><button class="copy" data-copy="/task-plan Q2: ">копия</button></div>
           <div class="say"><span>упрости план, он слишком тяжёлый</span><button class="copy" data-copy="упрости план, он слишком тяжёлый">копия</button></div></div>
         <p class="get"><b>Получишь:</b> файл <code>plan.md</code> с этапами. Ответ на вопрос запишет в требования. Если остался вопрос без ответа, сначала задаст его. Требование без твоего согласия не уберёт.</p>
       </div>
       <div class="c">
-        <h3>/arrma-task-stage</h3>
+        <h3>/task-stage</h3>
         <p>Когда пора писать код. Делает один этап и останавливается.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say"><span><b>/arrma-task-stage</b></span><button class="copy" data-copy="/arrma-task-stage">копия</button></div>
-          <div class="say"><span><b>/arrma-task-stage</b> 2</span><button class="copy" data-copy="/arrma-task-stage 2">копия</button></div></div>
+          <div class="say"><span><b>/task-stage</b></span><button class="copy" data-copy="/task-stage">копия</button></div>
+          <div class="say"><span><b>/task-stage</b> 2</span><button class="copy" data-copy="/task-stage 2">копия</button></div></div>
         <p class="get"><b>Получишь:</b> код этапа с тестом и отчёт: что сделано, чем проверено, что не проверено, какие доки изменены, что осталось. Без номера берёт первый несделанный этап.</p>
       </div>
+      <div class="c">
+        <h3>/task-run</h3>
+        <p>Когда план готов и хочешь пройти этапы подряд, не запуская каждый шаг руками.</p>
+        <div class="ex"><span class="lbl">Примеры</span>
+          <div class="say"><span><b>/task-run</b></span><button class="copy" data-copy="/task-run">копия</button></div>
+          <div class="say"><span><b>/task-run</b> шаг</span><button class="copy" data-copy="/task-run шаг">копия</button></div></div>
+        <p class="get"><b>Получишь:</b> круг «этап → перепроверка всего диффа этапа → следующий этап». Этап делает агент <code>stage-runner</code> в своём контексте. Перед «Полным прогоном» один раз покажет таблицу <code>/arrma:simplify</code> по всей задаче, без правок. В конце или на остановке — таблицу <code>/lessons</code>. Остановится на вопросе, строке «Стоп» без ответа в «Решениях», новой строке «Стоп» или «Ждёт», правке требования, сбое среды и файле вне «Файлов этапа» и папки задачи. Вопросы по таблицам задаёт по одному. Правки упрощения после «Полного прогона» — его команды повторит. <code>шаг</code> — один этап с перепроверкой.</p>
+      </div>
       <div class="c k">
-        <h3>/arrma-recheck</h3>
+        <h3>/recheck</h3>
         <p>После любого шага. После ответа не по задаче (аудит, объяснение) — проверит этот ответ. Можно дописать ответ на вопрос агента или своё замечание.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say k"><span><b>/arrma-recheck</b></span><button class="copy" data-copy="/arrma-recheck">копия</button></div>
-          <div class="say k"><span><b>/arrma-recheck</b> model=sonnet effort=medium</span><button class="copy" data-copy="/arrma-recheck model=sonnet effort=medium">копия</button></div></div>
+          <div class="say k"><span><b>/recheck</b></span><button class="copy" data-copy="/recheck">копия</button></div>
+          <div class="say k"><span><b>/recheck</b> model=sonnet effort=medium</span><button class="copy" data-copy="/recheck model=sonnet effort=medium">копия</button></div></div>
         <p class="get"><b>Получишь:</b> таблицу «находка, решение, почему» или фразу «Новых стоящих находок нет». Второй пример дешевле: проверяющие идут на модели попроще.</p>
       </div>
       <div class="c x">
-        <h3>/arrma-task-status</h3>
+        <h3>/task-status</h3>
         <p>Когда хочешь быстро понять, где сейчас задача.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say"><span><b>/arrma-task-status</b></span><button class="copy" data-copy="/arrma-task-status">копия</button></div>
+          <div class="say"><span><b>/task-status</b></span><button class="copy" data-copy="/task-status">копия</button></div>
           <div class="say"><span>где мы сейчас по задаче и что дальше?</span><button class="copy" data-copy="где мы сейчас по задаче и что дальше?">копия</button></div></div>
-        <p class="get"><b>Получишь:</b> до 6 строк: сделано, сейчас, дальше, что нужно от тебя. Пишет в стиле STE. Только читает план и git, ничего не запускает, поэтому быстро и дёшево.</p>
+        <p class="get"><b>Получишь:</b> коротко, по строке: сделано, сейчас, дальше, что нужно от тебя. Пишет в стиле STE. Только читает план и git, ничего не запускает, поэтому быстро и дёшево.</p>
       </div>
       <div class="c x">
-        <h3>/arrma-verify-claims</h3>
+        <h3>/verify-claims</h3>
         <p>Когда надо проверить по коду одно утверждение или документ.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say"><span><b>/arrma-verify-claims</b> правда ли, что TariffId в API v2 имеет тип string?</span><button class="copy" data-copy="/arrma-verify-claims ">копия</button></div>
-          <div class="say"><span><b>/arrma-verify-claims</b> проверь docs/API.md по коду</span><button class="copy" data-copy="/arrma-verify-claims проверь docs/API.md по коду">копия</button></div></div>
+          <div class="say"><span><b>/verify-claims</b> правда ли, что TariffId в API v2 имеет тип string?</span><button class="copy" data-copy="/verify-claims ">копия</button></div>
+          <div class="say"><span><b>/verify-claims</b> проверь docs/API.md по коду</span><button class="copy" data-copy="/verify-claims проверь docs/API.md по коду">копия</button></div></div>
         <p class="get"><b>Получишь:</b> таблицу с ответом по каждому утверждению: подтверждено, опровергнуто, не найдено или не проверить. К подтверждённому и опровергнутому — место в коде и цитата, к не найденному — что и где искал, к непроверенному — причина.</p>
       </div>
       <div class="c x">
-        <h3>/arrma-docs-audit</h3>
+        <h3>/docs-audit</h3>
         <p>Когда надо проверить по коду всю документацию проекта, а не одно утверждение.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say"><span><b>/arrma-docs-audit</b></span><button class="copy" data-copy="/arrma-docs-audit">копия</button></div>
-          <div class="say"><span><b>/arrma-docs-audit</b> docs README.md</span><button class="copy" data-copy="/arrma-docs-audit ">копия</button></div></div>
+          <div class="say"><span><b>/docs-audit</b></span><button class="copy" data-copy="/docs-audit">копия</button></div>
+          <div class="say"><span><b>/docs-audit</b> docs README.md</span><button class="copy" data-copy="/docs-audit ">копия</button></div></div>
         <p class="get"><b>Получишь:</b> отчёт в <code>docs/audits/</code>: ошибки с местом в коде и правкой, не описанное, противоречия между документами, повторы одной ошибки, что не проверено и какие команды запускались. В чате коротко и вопрос, исправлять ли. Сам документацию не правит.</p>
       </div>
       <div class="c x">
-        <h3>/arrma-visual</h3>
+        <h3>/visual</h3>
         <p>Когда сложное из обсуждения проще увидеть: вопрос или анализ, этап, вся задача, разбор кода. Только командой: сама не включается.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say"><span><b>/arrma-visual</b> задача</span><button class="copy" data-copy="/arrma-visual задача">копия</button></div>
-          <div class="say"><span><b>/arrma-visual</b> код вход в систему</span><button class="copy" data-copy="/arrma-visual код ">копия</button></div></div>
-        <p class="get"><b>Получишь:</b> сначала вопрос, что показать и в какую папку. Потом одну HTML-страницу со схемой, карточками и таблицами в <code>visual/</code> папки задачи, вне задачи — в <code>docs/visual/</code>. Агент сам проверяет её в Playwright. На вопросы отвечаешь на странице и жмёшь «Сохранить»: файл <code>&lt;страница&gt;.answers.md</code> сохраняешь в папку страницы, она подсказана на странице. Пишешь «закончил» — агент читает ответы, а для страницы по задаче записывает их в «Решения».</p>
+          <div class="say"><span><b>/visual</b> задача</span><button class="copy" data-copy="/visual задача">копия</button></div>
+          <div class="say"><span><b>/visual</b> код вход в систему</span><button class="copy" data-copy="/visual код ">копия</button></div></div>
+        <p class="get"><b>Получишь:</b> сначала вопрос, что показать и в какую папку. Потом одну HTML-страницу со схемой, карточками и таблицами в <code>visual/</code> папки задачи, вне задачи — в <code>docs/visual/</code>. Агент сам проверяет её в Playwright. На вопросы отвечаешь на странице и жмёшь «Сохранить»: файл <code>&lt;страница&gt;.answers.md</code> сохраняешь в папку страницы, она подсказана на странице. Пишешь «закончил» в той же сессии — агент читает ответы, а для страницы по задаче записывает их в «Решения». После <code>/clear</code> он про страницу не знает: дай ему путь к файлу ответов.</p>
       </div>
       <div class="c x">
-        <h3>/arrma-eli5</h3>
+        <h3>/eli5</h3>
         <p>Когда ответ агента сложный или длинный.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say"><span><b>/arrma-eli5</b></span><button class="copy" data-copy="/arrma-eli5">копия</button></div>
-          <div class="say"><span><b>/arrma-eli5</b> что такое Stop-хук</span><button class="copy" data-copy="/arrma-eli5 ">копия</button></div></div>
+          <div class="say"><span><b>/eli5</b></span><button class="copy" data-copy="/eli5">копия</button></div>
+          <div class="say"><span><b>/eli5</b> что такое Stop-хук</span><button class="copy" data-copy="/eli5 ">копия</button></div></div>
         <p class="get"><b>Получишь:</b> то же самое коротко и простыми словами. Без текста перепишет свой последний ответ.</p>
       </div>
       <div class="c x">
-        <h3>/arrma-task-summary</h3>
+        <h3>/task-summary</h3>
         <p>Когда задача готова и нужно её описание. По умолчанию пишет простым текстом для менеджера.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say"><span><b>/arrma-task-summary</b></span><button class="copy" data-copy="/arrma-task-summary">копия</button></div>
-          <div class="say"><span><b>/arrma-task-summary</b> redmine dev</span><button class="copy" data-copy="/arrma-task-summary redmine dev">копия</button></div>
-          <div class="say"><span><b>/arrma-task-summary</b> md</span><button class="copy" data-copy="/arrma-task-summary md">копия</button></div></div>
+          <div class="say"><span><b>/task-summary</b></span><button class="copy" data-copy="/task-summary">копия</button></div>
+          <div class="say"><span><b>/task-summary</b> redmine dev</span><button class="copy" data-copy="/task-summary redmine dev">копия</button></div>
+          <div class="say"><span><b>/task-summary</b> md</span><button class="copy" data-copy="/task-summary md">копия</button></div></div>
         <p class="get"><b>Получишь:</b> пять блоков: проблема, что сделано, ожидаемое поведение, как проверить, как выкатить. Просьбу сверх них (например, примеры запросов) выполнит отдельным блоком «Дополнительно». <code>md</code> и <code>redmine</code> меняют разметку, <code>dev</code> добавляет важные технические детали для разработчика. Пишет по настоящим изменениям в ветке. Сам никуда не публикует.</p>
       </div>
       <div class="c x">
-        <h3>/arrma-claude-md-check</h3>
-        <p>Когда настраиваешь проект под arrma-kit: есть ли в <code>CLAUDE.md</code> всё нужное для работы.</p>
+        <h3>/claude-md-check</h3>
+        <p>Когда настраиваешь проект под arrma: есть ли в <code>CLAUDE.md</code> всё нужное для работы.</p>
         <div class="ex"><span class="lbl">Примеры</span>
-          <div class="say"><span><b>/arrma-claude-md-check</b></span><button class="copy" data-copy="/arrma-claude-md-check">копия</button></div></div>
+          <div class="say"><span><b>/claude-md-check</b></span><button class="copy" data-copy="/claude-md-check">копия</button></div></div>
         <p class="get"><b>Получишь:</b> таблицу из 15 пунктов (сборка, тесты, запуск, папка задач, язык, STE, LSP, git, документация, запреты и другие) со статусом и местом в файле, противоречия и готовые строки, которых не хватает. Сам файл не правит.</p>
       </div>
       <div class="c x">
-        <h3>/arrma-ste</h3>
+        <h3>/lessons</h3>
+        <p>Перед <code>/clear</code>, если в сессии были ошибки, твои поправки или сюрпризы среды: что из этого стоит записать в <code>CLAUDE.md</code> проекта.</p>
+        <div class="ex"><span class="lbl">Пример</span>
+          <div class="say"><span><b>/lessons</b></span><button class="copy" data-copy="/lessons">копия</button></div></div>
+        <p class="get"><b>Получишь:</b> таблицу «строка, проверка по коду, польза, совет». Строки предлагает команда <code>revise-claude-md</code> из плагина <code>claude-md-management</code>, каждую сверяет с кодом проверяющий агент. В файл идёт только то, что ты одобришь. Этап и перепроверка записывают замеченное строкой «Урок» в файл задачи, поэтому <code>/lessons</code> найдёт его и после <code>/clear</code>. Урок про сам набор — отдельной строкой «Для набора». Без плагина скажет об этом и остановится.</p>
+      </div>
+      <div class="c x">
+        <h3>/arrma:simplify</h3>
+        <p>Когда хочешь понять, что в коде или решении можно сделать проще.</p>
+        <div class="ex"><span class="lbl">Примеры</span>
+          <div class="say"><span><b>/arrma:simplify</b> src/Reports</span><button class="copy" data-copy="/arrma:simplify ">копия</button></div>
+          <div class="say"><span><b>/arrma:simplify</b> решение</span><button class="copy" data-copy="/arrma:simplify решение">копия</button></div></div>
+        <p class="get"><b>Получишь:</b> таблицу предложений с местом в коде, статусом проверки, пользой, риском и советом. Ищут четыре прохода <code>simplifier</code>: лишнее, готовое в проекте и библиотеках, структура и слои, путь вдвое короче. Каждое предложение сверяет с кодом проверяющий агент. До твоего выбора ничего не правит; потом правит по одному, тесты до и после. «Решение» — дифф файлов всех этапов задачи.</p>
+      </div>
+      <div class="c x">
+        <h3>/ste</h3>
         <p>Когда нужен строгий простой язык: твой стиль STE (ASD-STE100 для русского).</p>
         <div class="ex"><span class="lbl">Примеры</span>
           <div class="say"><span>объясни по STE, как проверяется лицензия</span><button class="copy" data-copy="объясни по STE, ">копия</button></div>
@@ -304,26 +327,27 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 
   <section id="agents">
     <h2>Агенты: кто проверяет</h2>
-    <p class="sub">Вызывать их самому не нужно, их запускает перепроверка. Все четверо только проверяют. Править файлы они не могут.</p>
+    <p class="sub">Вызывать их самому не нужно, их запускают перепроверка, <code>/arrma:simplify</code>, <code>/task-run</code>, <code>/lessons</code>, <code>/verify-claims</code> и <code>/docs-audit</code>. Первые четверо только проверяют: инструменты правки файлов им закрыты. Полное имя агента — с приставкой плагина: <code>arrma:gap-finder</code>.</p>
     <div class="rows">
-      <div class="row"><span class="k o">arrma-gap-finder</span><span>Ищет ошибки и то, что забыли: вызывающий код, тесты, миграции, соседние ветки. Замечает ослабленные тесты.</span></div>
-      <div class="row"><span class="k o">arrma-simplifier</span><span>Ищет, что можно убрать или сделать проще.</span></div>
-      <div class="row"><span class="k o">arrma-spec-reviewer</span><span>Сверяет работу с требованиями: что выполнено, что нет, что сделано лишнего.</span></div>
-      <div class="row"><span class="k o">arrma-finding-verifier</span><span>Пытается опровергнуть каждую находку остальных. Дальше идут только подтверждённые.</span></div>
+      <div class="row"><span class="k o">gap-finder</span><span>Ищет ошибки и то, что забыли: вызывающий код, тесты, миграции, соседние ветки. Замечает ослабленные тесты и устаревшие комментарии.</span></div>
+      <div class="row"><span class="k o">simplifier</span><span>Ищет, что можно убрать или сделать проще.</span></div>
+      <div class="row"><span class="k o">spec-reviewer</span><span>Сверяет работу с требованиями: что выполнено, что нет, что сделано лишнего.</span></div>
+      <div class="row"><span class="k o">finding-verifier</span><span>Пытается опровергнуть каждую находку остальных. Дальше идут только подтверждённые.</span></div>
+      <div class="row"><span class="k o">stage-runner</span><span>Делает один этап в своём контексте по правилам <code>/task-stage</code>. Его запускает <code>/task-run</code>. Запретов у него нет: он делает работу главной сессии.</span></div>
     </div>
-    <p class="small">Порядок внутри перепроверки: сборка, тесты и <code>code-review high</code> (только для кода) → три агента одновременно → опровержение находок → оценка «польза против цены» → минимальные правки → после правок кода снова тесты и «Проверка» этапа. Тест упал из-за среды (нет Docker, VPN, базы) — это не находка, код не чинят.</p>
+    <p class="small">Порядок внутри перепроверки: сборка, тесты и <code>code-review high</code> (только для кода) → три агента одновременно → опровержение находок → оценка «польза против цены» → минимальные правки → после правок кода снова тесты и «Проверка» этапа → строка в «Журнал перепроверок». Тест упал из-за среды (нет Docker, VPN, базы) — это не находка, код не чинят.</p>
   </section>
 
   <section id="files">
     <h2>Файлы задачи</h2>
-    <p class="sub">На каждую задачу одна папка с тремя файлами, а после <code>/arrma-visual</code> — ещё папка <code>visual/</code>. Папка берётся из <code>CLAUDE.md</code> проекта, иначе это <code>docs/tasks/&lt;задача&gt;/</code>.</p>
+    <p class="sub">На каждую задачу одна папка с тремя файлами, а после <code>/visual</code> — ещё папка <code>visual/</code>. Папка берётся из <code>CLAUDE.md</code> проекта, иначе это <code>docs/tasks/&lt;задача&gt;/</code>.</p>
     <div class="rows">
       <div class="row"><span class="k">requirements.md</span><span>Требования твоими словами: что обязательно, какие ограничения, что не делаем. В разделе «Решения» копятся твои ответы на вопросы.</span></div>
       <div class="row"><span class="k">analysis.md</span><span>Как устроено сейчас, что менять, риски, вопросы с номерами Q1, Q2.</span></div>
-      <div class="row"><span class="k">plan.md</span><span>Этапы, последний — «Полный прогон» (все тесты и смоук). У каждого сделанного этапа отметка и строки «База», «Файлы этапа», «Проверено». Строка «Стоп» значит, что агент остановился и ждёт тебя. Строка «Ждёт: документация» в этапе — правка документации ждёт твоего «да». Внизу отклонённые находки и строки «Ждёт», чтобы не поднимать их снова.</span></div>
-      <div class="row"><span class="k">visual/</span><span>Страницы <code>/arrma-visual</code> и ответы к ним <code>&lt;страница&gt;.answers.md</code>. Появляется, только если вызывал команду. Страницы вне задачи лежат в <code>docs/visual/</code>.</span></div>
+      <div class="row"><span class="k">plan.md</span><span>Этапы, последний — «Полный прогон» (все тесты и смоук). У каждого сделанного этапа отметка и строки «База», «Файлы этапа», «Проверено». Строка «Стоп» значит, что агент остановился и ждёт тебя. Строка «Ждёт: документация» в этапе — правка документации ждёт твоего «да». Строка «Урок» — ошибка, поправка или сюрприз среды для <code>/lessons</code>. Внизу отклонённые находки и строки «Ждёт», чтобы не поднимать их снова, и «Журнал перепроверок»: сколько нашёл каждый проверяющий и сколько из этого принято.</span></div>
+      <div class="row"><span class="k">visual/</span><span>Страницы <code>/visual</code> и ответы к ним <code>&lt;страница&gt;.answers.md</code>. Появляется, только если вызывал команду. Страницы вне задачи лежат в <code>docs/visual/</code>.</span></div>
     </div>
-    <p class="small">Задача набора — папка с <code>requirements.md</code>. Старые задачи проекта в другом формате набор не трогает. Всё состояние задачи лежит в этих файлах, поэтому между шагами можно делать <code>/clear</code>. Если задач несколько, агент берёт незаконченную, а когда таких несколько, спрашивает. Агент не коммитит их, пока не попросишь.</p>
+    <p class="small">Задача набора — папка с <code>requirements.md</code>. Старые задачи проекта в другом формате набор не трогает. Всё состояние задачи лежит в этих файлах, поэтому между шагами можно делать <code>/clear</code>. Если задач несколько, агент берёт незаконченную, а когда таких несколько или ни одной, спрашивает. Агент не коммитит их, пока не попросишь.</p>
   </section>
 
   <section id="models">
@@ -334,8 +358,8 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
         <ul>
           <li>Поиск ошибок и опровержение находок: последняя Opus.</li>
           <li>Упрощение, сверка с требованиями, сбор фактов в анализе и аудите документации, статус, описание задачи и проверка <code>CLAUDE.md</code>: последняя Sonnet.</li>
-          <li>Остальное идёт на модели твоей сессии.</li>
-          <li>Поменять на один раз: допиши <code>model=</code> и <code>effort=</code> к <code>/arrma-task-analysis</code>, <code>/arrma-recheck</code>, <code>/arrma-verify-claims</code> или <code>/arrma-docs-audit</code>. Они меняют модель только субагентов.</li>
+          <li>Остальное, в том числе агент <code>stage-runner</code>, идёт на модели твоей сессии.</li>
+          <li>Поменять на один раз: допиши <code>model=</code> и <code>effort=</code> к <code>/task-analysis</code>, <code>/recheck</code>, <code>/verify-claims</code> или <code>/docs-audit</code>. Они меняют модель только субагентов.</li>
           <li>Модели: <code>opus</code>, <code>sonnet</code>, <code>haiku</code>, <code>fable</code>.</li>
           <li>Усилие: <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>.</li>
         </ul>
@@ -351,17 +375,17 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
         <ul>
           <li>Делай <code>/clear</code> между шагами.</li>
           <li>Не запускай перепроверку повторно, если с прошлой ничего не менялось.</li>
-          <li>Для обычного этапа: <code>/arrma-recheck model=sonnet</code>.</li>
+          <li>Для обычного этапа: <code>/recheck model=sonnet</code>.</li>
           <li>Смотри, кто тратит: программа <code>session-report</code> из набора.</li>
         </ul>
       </div>
       <div class="box">
         <span class="tag ok">Запрещено жёстко</span>
         <ul>
-          <li>Проверяющие не могут править файлы.</li>
-          <li>Проверяющие не могут запускать других агентов.</li>
-          <li>Проверяющим закрыты MCP-серверы Claude_Docs, GitHub, MongoDB, Playwright и Telegram.</li>
-          <li>Команды сами разрешают себе только чтение из git, а <code>/arrma-task-stage</code> ещё снимок <code>git stash create</code>. <code>/arrma-visual</code> ещё разрешает себе <code>date</code> для метки времени страницы, а для её проверки Playwright и удаление <code>.playwright-mcp</code>. Действует ли это для Playwright без правила в твоих настройках, не проверено: если нет, проверка будет спрашивать подтверждение. Сборку и тесты разрешаешь ты.</li>
+          <li>Проверяющим закрыты инструменты правки файлов Edit и Write.</li>
+          <li>Проверяющим закрыт инструмент запуска агентов Agent. Скиллы им открыты: не запускать агентов через скилл — только просьба.</li>
+          <li>Проверяющим закрыты MCP-серверы Claude_Docs, GitHub, Grafana, MongoDB, Playwright и Telegram.</li>
+          <li>Команды сами разрешают себе только чтение из git, а <code>/task-stage</code> ещё снимок <code>git stash create</code>. <code>/visual</code> ещё разрешает себе <code>date</code> для метки времени страницы, а для её проверки Playwright и удаление <code>.playwright-mcp</code>. Действует ли это для Playwright без правила в твоих настройках, не проверено: если нет, проверка будет спрашивать подтверждение. Сборку и тесты разрешаешь ты.</li>
         </ul>
       </div>
       <div class="box">
@@ -370,6 +394,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
           <li>Не выдумывать: про код говорить только с местом в файле.</li>
           <li>Не ослаблять тесты и не убирать требования без согласия.</li>
           <li>Не коммитить без просьбы.</li>
+          <li>Проверяющим — не править файлы через консоль.</li>
         </ul>
         <p class="small">Модель может нарушить просьбу. Если нарушает повторно, правило переносят в разрешения или хук.</p>
       </div>
@@ -379,23 +404,20 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
   <section id="install">
     <h2>Установка</h2>
     <div class="install">
-      <div class="bar"><span>PowerShell, из папки клона набора (AgentsKit)</span><button class="copy" data-copy-from="inst">копия</button></div>
-<pre id="inst">New-Item -ItemType Directory -Force "$HOME/.claude/skills", "$HOME/.claude/agents", "$HOME/.claude/rules" | Out-Null
-Copy-Item skills/* "$HOME/.claude/skills/" -Recurse -Force
-Copy-Item agents/*.md "$HOME/.claude/agents/" -Force
-Copy-Item rules/arrma.md "$HOME/.claude/rules/" -Force</pre>
+      <div class="bar"><span>PowerShell или Bash, из папки клона набора (AgentsKit)</span><button class="copy" data-copy-from="inst">копия</button></div>
+<pre id="inst">claude plugin install arrma --marketplace ./</pre>
     </div>
     <ol class="steps">
-      <li>Выполни команды. Обновление делается ими же.</li>
-      <li>Удали старые версии без приставки <code>arrma-</code>, иначе команды сработают дважды. Остальная чистка (<code>spec-guard</code>, старые правила и раздел STE в <code>CLAUDE.md</code>) описана в <code>README.md</code>.</li>
-      <li>В <code>CLAUDE.md</code> каждого проекта напиши, как запускать сборку, тесты затронутого кода и все тесты, по каким ошибкам видно сбой среды и какие живые проверки нужны. Чего не хватает, покажет <code>/arrma-claude-md-check</code>.</li>
+      <li>Выполни команду: набор ставится плагином Claude Code. Плагин читается прямо из папки клона: обновление — <code>git pull</code>, правка действует с новой сессии или после <code>/reload-plugins</code>.</li>
+      <li>Удали старые копии набора из <code>~/.claude</code> (<code>skills/arrma-*</code>, <code>agents/arrma-*.md</code>, <code>rules/arrma.md</code>, запись хука <code>prefer-lsp</code> в <code>settings.json</code>), иначе правила придут дважды. Остальная чистка (версии без приставки <code>arrma-</code>, <code>spec-guard</code>, старые правила и раздел STE в <code>CLAUDE.md</code>) описана в <code>README.md</code>.</li>
+      <li>В <code>CLAUDE.md</code> каждого проекта напиши, как запускать сборку, тесты затронутого кода и все тесты, по каким ошибкам видно сбой среды и какие живые проверки нужны. Чего не хватает, покажет <code>/claude-md-check</code>.</li>
       <li>Для русских имён файлов один раз: <code>git config --global core.quotepath false</code>.</li>
       <li>Перезапусти Claude Code.</li>
-      <li>По желанию собери <code>session-report</code>: команда в <code>README.md</code>. Она показывает расход и вызовы по каждому агенту.</li>
+      <li>По желанию собери <code>session-report</code>: команда в <code>README.md</code>. Она показывает расход и вызовы по каждому агенту. Там же ключ <code>attribution</code>, который убирает приписку Claude из коммитов и PR, и необязательный хук <code>prefer-lsp</code>: он включается опцией плагина <code>prefer_lsp</code>.</li>
     </ol>
     <div class="grid2">
       <div class="box"><span class="tag ok">Проверено</span>
-        <ul><li>В облаке (Linux): полный цикл на тестовом проекте C#, в том числе с <code>/clear</code> между шагами.</li><li>На ПК (Windows, VS Code): полный цикл на рабочем проекте, 2 этапа, тесты зелёные.</li><li>Модели агентов совпадают с раскладкой, <code>model=</code> их переключает.</li><li>Чтение из git идёт без запросов подтверждения.</li><li>Аудит документации <code>/arrma-docs-audit</code> на рабочем проекте (19 документов): нашёл все 11 подложенных ошибок.</li></ul></div>
+        <ul><li>В облаке (Linux): полный цикл на тестовом проекте C#, в том числе с <code>/clear</code> между шагами.</li><li>На ПК (Windows, VS Code): полный цикл на рабочем проекте, 2 этапа, тесты зелёные.</li><li>Модели агентов совпадают с раскладкой, <code>model=</code> их переключает.</li><li>Чтение из git в главной сессии идёт без запросов подтверждения; субагентам нужны правила из <code>settings.example.json</code>.</li><li>Аудит документации <code>/docs-audit</code> на рабочем проекте (19 документов): нашёл все 11 подложенных ошибок.</li></ul></div>
       <div class="box"><span class="tag warn">Ещё не проверено</span>
         <ul><li>Правка про LSP: в прогонах на ПК агенты его не вызывали.</li><li>Имена MCP-серверов в запретах агентов.</li><li>Статус и описание задачи в VS Code.</li><li>Пять задач подряд с журналом (этап Б).</li></ul>
         <p class="small">План и журнал проверки: <code>ACCEPTANCE.md</code> и <code>ACCEPTANCE-log.md</code>.</p></div>

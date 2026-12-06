@@ -1,0 +1,12 @@
+{
+  "name": "arrma",
+  "owner": {
+    "name": "arrma"
+  },
+  "plugins": [
+    {
+      "name": "arrma",
+      "source": "./"
+    }
+  ]
+}
