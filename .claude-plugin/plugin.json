@@ -1,9 +1,14 @@
 {
   "name": "arrma",
+  "version": "0.1.0",
   "description": "Скиллы и агенты для работы маленькими шагами: анализ, план, этап, перепроверка свежими субагентами.",
   "author": {
     "name": "arrma"
   },
+  "homepage": "https://arrma.github.io/AgentsKit/GUIDE.html",
+  "repository": "https://github.com/aRRma/AgentsKit",
+  "license": "MIT",
+  "keywords": ["workflow", "planning", "code-review", "subagents"],
   "userConfig": {
     "prefer_lsp": {
       "type": "boolean",

@@ -29,6 +29,16 @@
             "command": "if [ \"$CLAUDE_PLUGIN_OPTION_PREFER_LSP\" = \"true\" ]; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/prefer-lsp.js\"; fi"
           }
         ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/git-flags.js\"",
+            "onFailure": "block"
+          }
+        ]
       }
     ]
   }

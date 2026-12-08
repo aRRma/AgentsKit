@@ -141,21 +141,23 @@ function heredocToFile(command) {
 
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
 
 // Одно и то же напоминание в сессии показываем один раз: по логам (03.09.2026) LSP-подсказка
 // срабатывала на 90% вызовов Grep, а подсказки по cat/grep/sed/find - на 28% вызовов оболочки,
 // каждый раз тем же текстом. Ключ дедупликации - тип подсказки, файл состояния - на сессию.
-const STATE_DIR = path.join(os.homedir(), '.claude', 'hooks', '.read-state');
+// Папка состояния - своя подпапка в папке данных плагина (CLAUDE_PLUGIN_DATA): чистка ниже
+// удаляет в ней все старые файлы. Без переменной состояния нет, напоминание повторяется.
+const STATE_DIR = process.env.CLAUDE_PLUGIN_DATA ? path.join(process.env.CLAUDE_PLUGIN_DATA, 'prefer-lsp') : '';
 
 /**
  * Показывалось ли уже напоминание этого типа в сессии; если нет - отметить как показанное
  * и мимоходом подчистить файлы состояния старше 3 дней.
- * @param {string} sessionId идентификатор сессии
+ * @param {string} sessionId идентификатор сессии: только символы, безопасные для имени файла
  * @param {string} kind тип напоминания (например "grep-cs", "shell-cat")
  * @returns {boolean} true, если напоминание уже показывалось
  */
 function alreadyReminded(sessionId, kind) {
+  if (!STATE_DIR) return false;
   const file = path.join(STATE_DIR, sessionId + '.reminded.json');
   let shown = {};
   try {
@@ -204,7 +206,7 @@ process.stdin.on('data', (chunk) => (raw += chunk));
 process.stdin.on('end', () => {
   try {
     const input = JSON.parse(raw);
-    const sessionId = String(input.session_id || 'unknown');
+    const sessionId = String(input.session_id || '').replace(/[^A-Za-z0-9-]/g, '') || 'unknown';
     const toolName = String(input.tool_name || '');
     const toolInput = input.tool_input || {};
     const autoMode = String(input.permission_mode || '') === 'auto';

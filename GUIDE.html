@@ -356,14 +356,14 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
       <div class="box">
         <h3>Кто на какой модели</h3>
         <ul>
-          <li>Поиск ошибок и опровержение находок: последняя Opus.</li>
-          <li>Упрощение, сверка с требованиями, сбор фактов в анализе и аудите документации, статус, описание задачи и проверка <code>CLAUDE.md</code>: последняя Sonnet.</li>
+          <li>Поиск ошибок и опровержение находок: Opus.</li>
+          <li>Упрощение, сверка с требованиями, сбор фактов в анализе и аудите документации, статус, описание задачи и проверка <code>CLAUDE.md</code>: Sonnet.</li>
           <li>Остальное, в том числе агент <code>stage-runner</code>, идёт на модели твоей сессии.</li>
           <li>Поменять на один раз: допиши <code>model=</code> и <code>effort=</code> к <code>/task-analysis</code>, <code>/recheck</code>, <code>/verify-claims</code> или <code>/docs-audit</code>. Они меняют модель только субагентов.</li>
           <li>Модели: <code>opus</code>, <code>sonnet</code>, <code>haiku</code>, <code>fable</code>.</li>
           <li>Усилие: <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>.</li>
         </ul>
-        <p class="small">Встроенный <code>code-review</code> идёт на модели сессии, <code>model=</code> на него не действует. Правило в памяти проекта «всегда <code>model: sonnet</code>» перебьёт модели агентов: убери его. Модель агента видно в <code>/tasks</code>.</p>
+        <p class="small">Встроенному <code>code-review</code> перепроверка модель не задаёт, <code>model=</code> на него не действует. Правило в памяти проекта «всегда <code>model: sonnet</code>» перебьёт модели агентов: убери его. Модель агента видно в <code>/tasks</code>.</p>
       </div>
       <div class="box">
         <h3>Сколько стоит шаг</h3>
@@ -385,7 +385,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
           <li>Проверяющим закрыты инструменты правки файлов Edit и Write.</li>
           <li>Проверяющим закрыт инструмент запуска агентов Agent. Скиллы им открыты: не запускать агентов через скилл — только просьба.</li>
           <li>Проверяющим закрыты MCP-серверы Claude_Docs, GitHub, Grafana, MongoDB, Playwright и Telegram.</li>
-          <li>Команды сами разрешают себе только чтение из git, а <code>/task-stage</code> ещё снимок <code>git stash create</code>. <code>/visual</code> ещё разрешает себе <code>date</code> для метки времени страницы, а для её проверки Playwright и удаление <code>.playwright-mcp</code>. Действует ли это для Playwright без правила в твоих настройках, не проверено: если нет, проверка будет спрашивать подтверждение. Сборку и тесты разрешаешь ты.</li>
+          <li>Команды сами разрешают себе только чтение из git, а <code>/task-stage</code> ещё снимок <code>git stash create</code>. Флаги, с которыми git пишет файл или запускает программу (<code>--output</code>, <code>--ext-diff</code>, у <code>git grep</code> — <code>-O</code>), запрещает хук плагина <code>git-flags</code>. <code>/visual</code> ещё разрешает себе <code>date</code> для метки времени страницы, а для её проверки Playwright и удаление <code>.playwright-mcp</code>. Действует ли это для Playwright без правила в твоих настройках, не проверено: если нет, проверка будет спрашивать подтверждение. Сборку и тесты разрешаешь ты.</li>
         </ul>
       </div>
       <div class="box">
@@ -404,11 +404,11 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
   <section id="install">
     <h2>Установка</h2>
     <div class="install">
-      <div class="bar"><span>PowerShell или Bash, из папки клона набора (AgentsKit)</span><button class="copy" data-copy-from="inst">копия</button></div>
-<pre id="inst">claude plugin install arrma --marketplace ./</pre>
+      <div class="bar"><span>PowerShell или Bash</span><button class="copy" data-copy-from="inst">копия</button></div>
+<pre id="inst">claude plugin install arrma --marketplace aRRma/AgentsKit</pre>
     </div>
     <ol class="steps">
-      <li>Выполни команду: набор ставится плагином Claude Code. Плагин читается прямо из папки клона: обновление — <code>git pull</code>, правка действует с новой сессии или после <code>/reload-plugins</code>.</li>
+      <li>Выполни команду: набор ставится плагином Claude Code с GitHub. Нужны Claude Code 2.1.295 или новее, git и Node.js, на Windows — ещё Git Bash. Обновление — <code>claude plugin marketplace update arrma</code>, потом <code>claude plugin update arrma@arrma</code>. Что плагин запускает на твоей машине, как закрепить версию, удалить набор и поставить его из клона для разработки, написано в <code>README.md</code>.</li>
       <li>Удали старые копии набора из <code>~/.claude</code> (<code>skills/arrma-*</code>, <code>agents/arrma-*.md</code>, <code>rules/arrma.md</code>, запись хука <code>prefer-lsp</code> в <code>settings.json</code>), иначе правила придут дважды. Остальная чистка (версии без приставки <code>arrma-</code>, <code>spec-guard</code>, старые правила и раздел STE в <code>CLAUDE.md</code>) описана в <code>README.md</code>.</li>
       <li>В <code>CLAUDE.md</code> каждого проекта напиши, как запускать сборку, тесты затронутого кода и все тесты, по каким ошибкам видно сбой среды и какие живые проверки нужны. Чего не хватает, покажет <code>/claude-md-check</code>.</li>
       <li>Для русских имён файлов один раз: <code>git config --global core.quotepath false</code>.</li>
@@ -417,7 +417,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
     </ol>
     <div class="grid2">
       <div class="box"><span class="tag ok">Проверено</span>
-        <ul><li>В облаке (Linux): полный цикл на тестовом проекте C#, в том числе с <code>/clear</code> между шагами.</li><li>На ПК (Windows, VS Code): полный цикл на рабочем проекте, 2 этапа, тесты зелёные.</li><li>Модели агентов совпадают с раскладкой, <code>model=</code> их переключает.</li><li>Чтение из git в главной сессии идёт без запросов подтверждения; субагентам нужны правила из <code>settings.example.json</code>.</li><li>Аудит документации <code>/docs-audit</code> на рабочем проекте (19 документов): нашёл все 11 подложенных ошибок.</li></ul></div>
+        <ul><li>В облаке (Linux): полный цикл на тестовом проекте C#, в том числе с <code>/clear</code> между шагами.</li><li>На ПК (Windows, VS Code): полный цикл на рабочем проекте, 2 этапа, тесты зелёные.</li><li>Модели агентов совпадают с раскладкой, <code>model=</code> их переключает.</li><li>Чтение из git в главной сессии идёт без запросов подтверждения; субагенту на <code>git stash create</code> нужно правило из <code>settings.example.json</code>.</li><li>Аудит документации <code>/docs-audit</code> на рабочем проекте (19 документов): нашёл все 11 подложенных ошибок.</li></ul></div>
       <div class="box"><span class="tag warn">Ещё не проверено</span>
         <ul><li>Правка про LSP: в прогонах на ПК агенты его не вызывали.</li><li>Имена MCP-серверов в запретах агентов.</li><li>Статус и описание задачи в VS Code.</li><li>Пять задач подряд с журналом (этап Б).</li></ul>
         <p class="small">План и журнал проверки: <code>ACCEPTANCE.md</code> и <code>ACCEPTANCE-log.md</code>.</p></div>

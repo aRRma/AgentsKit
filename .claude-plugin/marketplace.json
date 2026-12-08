@@ -1,5 +1,6 @@
 {
   "name": "arrma",
+  "description": "Набор arrma для Claude Code: скиллы, агенты, правила и хуки для работы маленькими шагами.",
   "owner": {
     "name": "arrma"
   },
