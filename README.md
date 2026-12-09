@@ -54,7 +54,7 @@ claude plugin update arrma@arrma
 ### Закрепить версию
 
 ```powershell
-claude plugin marketplace add aRRma/AgentsKit#v0.1.0
+claude plugin marketplace add aRRma/AgentsKit#v0.2.0
 claude plugin install arrma@arrma
 ```
 
