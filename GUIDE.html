@@ -186,7 +186,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
       <div class="turn k"><div class="when">Проверяешь код</div><div class="body">
         <div class="say"><span>/clear</span><button class="copy" data-copy="/clear">копия</button></div>
         <div class="say k"><span><b>/recheck</b></span><button class="copy" data-copy="/recheck">копия</button></div>
-        <div class="ans">Запустил сборку, тесты, <code>code-review high</code> и трёх проверяющих. Одна находка была и до этапа, отклонил. Новых стоящих находок нет.</div>
+        <div class="ans">Запустил сборку, тесты, <code>code-review high</code> и проверяющих агентов. Одна находка была и до этапа, отклонил. Новых стоящих находок нет.</div>
       </div></div>
       <div class="turn"><div class="when">Спрашиваешь, где задача</div><div class="body">
         <div class="say"><span><b>/task-status</b></span><button class="copy" data-copy="/task-status">копия</button></div>
@@ -335,7 +335,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
       <div class="row"><span class="k o">finding-verifier</span><span>Пытается опровергнуть каждую находку остальных. Дальше идут только подтверждённые.</span></div>
       <div class="row"><span class="k o">stage-runner</span><span>Делает один этап в своём контексте по правилам <code>/task-stage</code>. Его запускает <code>/task-run</code>. Запретов у него нет: он делает работу главной сессии.</span></div>
     </div>
-    <p class="small">Порядок внутри перепроверки: сборка, тесты и <code>code-review high</code> (только для кода) → три агента одновременно → опровержение находок → оценка «польза против цены» → минимальные правки → после правок кода снова тесты и «Проверка» этапа → строка в «Журнал перепроверок». Тест упал из-за среды (нет Docker, VPN, базы) — это не находка, код не чинят.</p>
+    <p class="small">Порядок внутри перепроверки: сборка, тесты и <code>code-review high</code> (только для кода) → проверяющие агенты одновременно: <code>gap-finder</code> — по одному на направление (для кода три, для анализа и плана два), <code>simplifier</code>, <code>spec-reviewer</code> → опровержение находок, свой <code>finding-verifier</code> на каждый источник → оценка «польза против цены» → минимальные правки → после правок кода снова тесты и «Проверка» этапа → строка в «Журнал перепроверок». Тест упал из-за среды (нет Docker, VPN, базы) — это не находка, код не чинят. На этапе «Полный прогон» и по просьбе «всю задачу» перепроверка берёт дифф всей задачи. При повторной перепроверке агенты не повторяют уже отклонённое без нового доказательства.</p>
   </section>
 
   <section id="files">
@@ -356,8 +356,8 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
       <div class="box">
         <h3>Кто на какой модели</h3>
         <ul>
-          <li>Поиск ошибок и опровержение находок: Opus.</li>
-          <li>Упрощение, сверка с требованиями, сбор фактов в анализе и аудите документации, статус, описание задачи и проверка <code>CLAUDE.md</code>: Sonnet.</li>
+          <li>Поиск ошибок, упрощение и опровержение находок: Opus.</li>
+          <li>Сверка с требованиями, сбор фактов в анализе и аудите документации, статус, описание задачи и проверка <code>CLAUDE.md</code>: Sonnet.</li>
           <li>Остальное, в том числе агент <code>stage-runner</code>, идёт на модели твоей сессии.</li>
           <li>Поменять на один раз: допиши <code>model=</code> и <code>effort=</code> к <code>/task-analysis</code>, <code>/recheck</code>, <code>/verify-claims</code> или <code>/docs-audit</code>. Они меняют модель только субагентов.</li>
           <li>Модели: <code>opus</code>, <code>sonnet</code>, <code>haiku</code>, <code>fable</code>.</li>
