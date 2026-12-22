@@ -186,7 +186,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
       <div class="turn k"><div class="when">Проверяешь код</div><div class="body">
         <div class="say"><span>/clear</span><button class="copy" data-copy="/clear">копия</button></div>
         <div class="say k"><span><b>/recheck</b></span><button class="copy" data-copy="/recheck">копия</button></div>
-        <div class="ans">Запустил сборку, тесты, <code>code-review high</code> и проверяющих агентов. Одна находка была и до этапа, отклонил. Новых стоящих находок нет.</div>
+        <div class="ans"><b>Новых стоящих находок нет, можно идти дальше.</b> Отклонено: 1, список в <code>plan.md</code>. Сборка и тесты этапа — успех, <code>code-review high</code> и проверяющие агенты прошли.</div>
       </div></div>
       <div class="turn"><div class="when">Спрашиваешь, где задача</div><div class="body">
         <div class="say"><span><b>/task-status</b></span><button class="copy" data-copy="/task-status">копия</button></div>
@@ -241,7 +241,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
         <div class="ex"><span class="lbl">Примеры</span>
           <div class="say k"><span><b>/recheck</b></span><button class="copy" data-copy="/recheck">копия</button></div>
           <div class="say k"><span><b>/recheck</b> model=sonnet effort=medium</span><button class="copy" data-copy="/recheck model=sonnet effort=medium">копия</button></div></div>
-        <p class="get"><b>Получишь:</b> таблицу «находка, решение, почему» или фразу «Новых стоящих находок нет». Второй пример дешевле: проверяющие идут на модели попроще.</p>
+        <p class="get"><b>Получишь:</b> пару простых предложений и таблицу «находка, что сделано»: только исправленное и то, что ждёт решения. Отклонённое — числом, список в файле задачи; при проверке ответа не по задаче — списком в чате, и там же строка «Подтвердилось». Нечего править — фразу «Новых стоящих находок нет». Второй пример дешевле: проверяющие идут на модели попроще.</p>
       </div>
       <div class="c x">
         <h3>/task-status</h3>
@@ -249,7 +249,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
         <div class="ex"><span class="lbl">Примеры</span>
           <div class="say"><span><b>/task-status</b></span><button class="copy" data-copy="/task-status">копия</button></div>
           <div class="say"><span>где мы сейчас по задаче и что дальше?</span><button class="copy" data-copy="где мы сейчас по задаче и что дальше?">копия</button></div></div>
-        <p class="get"><b>Получишь:</b> коротко, по строке: сделано, сейчас, дальше, что нужно от тебя. Пишет в стиле STE. Только читает план и git, ничего не запускает, поэтому быстро и дёшево.</p>
+        <p class="get"><b>Получишь:</b> коротко, по строке: сделано, сейчас, дальше, что нужно от тебя. Пишет в стиле STE. Только читает план и git, ничего не запускает.</p>
       </div>
       <div class="c x">
         <h3>/verify-claims</h3>
@@ -257,7 +257,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
         <div class="ex"><span class="lbl">Примеры</span>
           <div class="say"><span><b>/verify-claims</b> правда ли, что TariffId в API v2 имеет тип string?</span><button class="copy" data-copy="/verify-claims ">копия</button></div>
           <div class="say"><span><b>/verify-claims</b> проверь docs/API.md по коду</span><button class="copy" data-copy="/verify-claims проверь docs/API.md по коду">копия</button></div></div>
-        <p class="get"><b>Получишь:</b> таблицу с ответом по каждому утверждению: подтверждено, опровергнуто, не найдено или не проверить. К подтверждённому и опровергнутому — место в коде и цитата, к не найденному — что и где искал, к непроверенному — причина.</p>
+        <p class="get"><b>Получишь:</b> таблицу с ответом по каждому утверждению: подтверждено, опровергнуто, не найдено или не проверить. Под таблицей: к подтверждённому и опровергнутому — цитата, к не найденному — что и где искал, к непроверенному — причина.</p>
       </div>
       <div class="c x">
         <h3>/docs-audit</h3>
@@ -304,7 +304,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
         <p>Перед <code>/clear</code>, если в сессии были ошибки, твои поправки или сюрпризы среды: что из этого стоит записать в <code>CLAUDE.md</code> проекта.</p>
         <div class="ex"><span class="lbl">Пример</span>
           <div class="say"><span><b>/lessons</b></span><button class="copy" data-copy="/lessons">копия</button></div></div>
-        <p class="get"><b>Получишь:</b> таблицу «строка, проверка по коду, польза, совет». Строки предлагает команда <code>revise-claude-md</code> из плагина <code>claude-md-management</code>, каждую сверяет с кодом проверяющий агент. В файл идёт только то, что ты одобришь. Этап и перепроверка записывают замеченное строкой «Урок» в файл задачи, поэтому <code>/lessons</code> найдёт его и после <code>/clear</code>. Урок про сам набор — отдельной строкой «Для набора». Без плагина скажет об этом и остановится.</p>
+        <p class="get"><b>Получишь:</b> короткую таблицу «о чём строка, польза, совет», под ней по номерам — сами строки и проверка по коду. Строки предлагает команда <code>revise-claude-md</code> из плагина <code>claude-md-management</code>, каждую сверяет с кодом проверяющий агент. В файл идёт только то, что ты одобришь. Этап и перепроверка записывают замеченное строкой «Урок» в файл задачи, поэтому <code>/lessons</code> найдёт его и после <code>/clear</code>. Урок про сам набор — отдельной строкой «Для набора». Без плагина скажет об этом и остановится.</p>
       </div>
       <div class="c x">
         <h3>/arrma:simplify</h3>
@@ -312,7 +312,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
         <div class="ex"><span class="lbl">Примеры</span>
           <div class="say"><span><b>/arrma:simplify</b> src/Reports</span><button class="copy" data-copy="/arrma:simplify ">копия</button></div>
           <div class="say"><span><b>/arrma:simplify</b> решение</span><button class="copy" data-copy="/arrma:simplify решение">копия</button></div></div>
-        <p class="get"><b>Получишь:</b> таблицу предложений с местом в коде, статусом проверки, пользой, риском и советом. Ищут четыре прохода <code>simplifier</code>: лишнее, готовое в проекте и библиотеках, структура и слои, путь вдвое короче. Каждое предложение сверяет с кодом проверяющий агент. До твоего выбора ничего не правит; потом правит по одному, тесты до и после. «Решение» — дифф файлов всех этапов задачи.</p>
+        <p class="get"><b>Получишь:</b> короткую таблицу «предложение, польза, совет», под ней по номерам — место в коде, статус проверки, риск и причину совета. Ищут четыре прохода <code>simplifier</code>: лишнее, готовое в проекте и библиотеках, структура и слои, путь вдвое короче. Каждое предложение сверяет с кодом проверяющий агент. До твоего выбора ничего не правит; потом правит по одному, тесты до и после. «Решение» — дифф файлов всех этапов задачи.</p>
       </div>
       <div class="c x">
         <h3>/ste</h3>
@@ -370,7 +370,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
         <div class="price">
           <div><b>$0.5–0.9</b>анализ</div><div><b>$1.3–1.8</b>перепроверка</div><div><b>$0.3</b>план</div><div><b>$0.4</b>этап</div><div><b>$0.13</b>статус</div><div><b>$0.15</b>описание задачи</div>
         </div>
-        <p class="small">Замеры на маленьком тестовом проекте в сессии на Opus. На большом проекте будет больше.</p>
+        <p class="small">Замеры на маленьком тестовом проекте в сессии на Opus. Сделаны до смены моделей, effort и состава <code>/recheck</code>: сейчас цены могут быть другими. На большом проекте будет больше.</p>
         <h3>Как тратить меньше</h3>
         <ul>
           <li>Делай <code>/clear</code> между шагами.</li>
@@ -404,16 +404,15 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
   <section id="install">
     <h2>Установка</h2>
     <div class="install">
-      <div class="bar"><span>PowerShell или Bash</span><button class="copy" data-copy-from="inst">копия</button></div>
-<pre id="inst">claude plugin install arrma --marketplace aRRma/AgentsKit</pre>
+      <div class="bar"><span>VS Code: /plugins, вкладка Marketplaces</span><button class="copy" data-copy-from="inst">копия</button></div>
+<pre id="inst">aRRma/AgentsKit</pre>
     </div>
     <ol class="steps">
-      <li>Выполни команду: набор ставится плагином Claude Code с GitHub. Нужны Claude Code 2.1.295 или новее, git и Node.js, на Windows — ещё Git Bash. Обновление — <code>claude plugin marketplace update arrma</code>, потом <code>claude plugin update arrma@arrma</code>. Что плагин запускает на твоей машине, как закрепить версию, удалить набор и поставить его из клона для разработки, написано в <code>README.md</code>.</li>
-      <li>Удали старые копии набора из <code>~/.claude</code> (<code>skills/arrma-*</code>, <code>agents/arrma-*.md</code>, <code>rules/arrma.md</code>, запись хука <code>prefer-lsp</code> в <code>settings.json</code>), иначе правила придут дважды. Остальная чистка (версии без приставки <code>arrma-</code>, <code>spec-guard</code>, старые правила и раздел STE в <code>CLAUDE.md</code>) описана в <code>README.md</code>.</li>
+      <li>Набери <code>/plugins</code>, на вкладке Marketplaces добавь <code>aRRma/AgentsKit</code>, на вкладке Plugins поставь <code>arrma</code> (Install for you). Все 4 хука включены сразу. Нужны Claude Code 2.1.295 или новее, git и Node.js, на Windows — ещё Git Bash. Обновление — там же: Refresh marketplace у <code>arrma</code>, потом Update у плагина. Команды для терминала, что плагин запускает на твоей машине, как закрепить версию, удалить набор и поставить его из клона для разработки, написано в <code>README.md</code>.</li>
       <li>В <code>CLAUDE.md</code> каждого проекта напиши, как запускать сборку, тесты затронутого кода и все тесты, по каким ошибкам видно сбой среды и какие живые проверки нужны. Чего не хватает, покажет <code>/claude-md-check</code>.</li>
       <li>Для русских имён файлов один раз: <code>git config --global core.quotepath false</code>.</li>
       <li>Перезапусти Claude Code.</li>
-      <li>По желанию собери <code>session-report</code>: команда в <code>README.md</code>. Она показывает расход и вызовы по каждому агенту. Там же ключ <code>attribution</code>, который убирает приписку Claude из коммитов и PR, и необязательный хук <code>prefer-lsp</code>: он включается опцией плагина <code>prefer_lsp</code>.</li>
+      <li>По желанию собери <code>session-report</code>: команда в <code>README.md</code>. Она показывает расход и вызовы по каждому агенту. Там же ключ <code>attribution</code>, который убирает приписку Claude из коммитов и PR, и как выключить хук <code>prefer-lsp</code>: опцией плагина <code>prefer_lsp</code>.</li>
     </ol>
     <div class="grid2">
       <div class="box"><span class="tag ok">Проверено</span>

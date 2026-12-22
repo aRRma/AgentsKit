@@ -31,18 +31,5 @@
       "PowerShell(dotnet test *)",
       "PowerShell(dotnet *check-claims.dll*)"
     ]
-  },
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "dotnet \"$HOME/.claude/tools/stop-check/stop-check.dll\" Your.sln \"Category!=Slow\"",
-            "timeout": 600
-          }
-        ]
-      }
-    ]
   }
 }

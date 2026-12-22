@@ -2,7 +2,7 @@
 name: task-status
 description: Коротко говорит, что по задаче уже сделано и что будет дальше. Используй, когда спрашивают «что сделано», «где мы сейчас», «статус по задаче» или «что дальше».
 argument-hint: "[задача]"
-effort: low
+effort: high
 context: fork
 model: sonnet
 allowed-tools: Bash(git status *) Bash(git log *) Bash(git grep *) Bash(git ls-files *) Bash(git diff *) PowerShell(git status *) PowerShell(git log *) PowerShell(git grep *) PowerShell(git ls-files *) PowerShell(git diff *)
@@ -19,6 +19,8 @@ allowed-tools: Bash(git status *) Bash(git log *) Bash(git grep *) Bash(git ls-f
    - **Сейчас:** этап со строкой «База» без отметки. Нет такого — строку пропусти.
    - **Дальше:** следующий шаг и команда для него; все этапы отмечены — `/task-summary`.
    - **Нужно от вас:** открытый вопрос, строка «Стоп» или «Ждёт». Нет — строку пропусти.
+
+Метки в начале строки: ✅ у «Сделано»; у «Нужно от вас» — ❓, если это вопрос, иначе ⏳. Других смайлов не ставь.
 
 Сделанным называй только то, что отмечено в плане. Чего в файлах и git не видно, не додумывай: пиши «не видно».
 

@@ -4,6 +4,7 @@ description: Пишет краткое описание сделанной за�
 argument-hint: "[md|redmine] [dev]"
 context: fork
 model: sonnet
+effort: high
 allowed-tools: Bash(git status *) Bash(git log *) Bash(git grep *) Bash(git ls-files *) Bash(git diff *) Bash(git show *) Bash(git worktree list *) Bash(git rev-parse *) PowerShell(git status *) PowerShell(git log *) PowerShell(git grep *) PowerShell(git ls-files *) PowerShell(git diff *) PowerShell(git show *) PowerShell(git worktree list *) PowerShell(git rev-parse *)
 ---
 

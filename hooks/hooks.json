@@ -26,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ \"$CLAUDE_PLUGIN_OPTION_PREFER_LSP\" = \"true\" ]; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/prefer-lsp.js\"; fi"
+            "command": "if [ \"$CLAUDE_PLUGIN_OPTION_PREFER_LSP\" != \"false\" ]; then node \"${CLAUDE_PLUGIN_ROOT}/hooks/prefer-lsp.js\"; fi"
           }
         ]
       },

@@ -72,7 +72,6 @@ jobs:
             10.0.x
       - run: dotnet build tools/session-report -c Release
       - run: dotnet build tools/check-claims.cs
-      - run: dotnet build tools/stop-check.cs
 
   secrets:
     name: Поиск секретов
