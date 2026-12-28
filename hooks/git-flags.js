@@ -40,7 +40,7 @@ function forbiddenFlag(command) {
     }
     // -O у git grep запускает программу, в связке коротких флагов тоже: -nOtrue;
     // у git diff -O<файл> задает порядок файлов и безвреден
-    if (grep && /^-[^-]*O/.test(arg)) return '-O';
+    if (grep && /^-[^-:=]*O/.test(arg)) return '-O';
   }
   return null;
 }

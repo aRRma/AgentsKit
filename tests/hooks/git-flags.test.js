@@ -28,6 +28,7 @@ function runCommand(command, toolName = 'Bash') {
 const DENIED = [
   'git grep -Otrue x',
   'git grep -nOtrue x',
+  'git grep -n${X}Otrue x',
   'git grep --open-files=true x',
   'git grep --op=true x',
   'git grep --open-files-in-pager x',
@@ -59,6 +60,9 @@ const ALLOWED = [
   'git diff --output-indicator-new=+',
   'dotnet publish --output out',
   'ls -O',
+  // заглавная O в значении параметра другой программы - не флаг -O
+  'git grep -n x; dotnet build -clp:ErrorsOnly',
+  'git grep -n x; dotnet build -p:OutDir=out',
   'git log --oneline \\\n--stat',
   '',
 ];
